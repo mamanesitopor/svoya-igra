@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: svoya_igra_db
+    restart: always
+    environment:
+      POSTGRES_USER: svoya_user
+      POSTGRES_PASSWORD: svoya_password
+      POSTGRES_DB: svoya_igra_db
+    ports:
+      - "5432:5432" # Пробрасываем порт на ваш компьютер
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Постоянное хранилище данных
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Автоматический запуск схемы при первом старте
+
+volumes:
+  pgdata:
